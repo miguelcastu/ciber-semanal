@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Weekly Dec 8</title>
+<meta name="claude:search" content="Weekly cybersecurity briefing with a focus on AI applied to security. It has a one-minute summary, a timeline of the week, what to patch, a deep dive, a concept to learn, SOC detection ideas with the same query in KQL, YARA-L, CQL and AQL, news on Sentinel, Google SecOps, CrowdStrike and QRadar, and a short quiz. Dark plum background and large type, like a newsletter or threat briefing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a weekly threat briefing that teaches, calm and exact
+   IDEA the shift handover sheet a SOC lead hands over on Monday: what happened, what to patch, what to hunt
+   PICTURE the week as a strip of days, each event a coloured chip on its day
+   COLOUR plum-black ground, white ink, rose for exploits and patches, dusk lilac for AI, white outline for ransomware and policy
+   TYPE Inter Tight 300 very large for headings + Inter for text
+   LAYOUT title and one-minute summary across the top, week strip full width under it; on a phone the strip becomes a list of days */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--line:#3d2a45;--ink:#f6eff7;--soft:#c9b9cf;--rose:#ff8fa3;--dusk:#b39ddb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5.2vw,58px);max-width:20ch}
+h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
+h3{font-weight:500;font-size:21px;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+.meta{color:var(--soft);font-size:15px;margin-bottom:22px}
+.masthead{color:var(--soft);text-decoration:none;font-weight:600}
+.masthead:hover{color:var(--ink)}
+.lede{font-size:19px;color:var(--soft);max-width:60ch;margin-top:18px}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin:30px 0 0;padding:0;list-style:none}
+.tldr li{border-top:1px solid var(--line);padding-top:12px;font-size:16px}
+.tldr b{display:block;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);margin-top:34px}
+.day{border-left:1px solid var(--line);padding:12px 10px 16px;min-height:230px}
+.day:first-child{border-left:0}
+.day h4{margin:0 0 12px;font:600 14px/1.2 Inter,sans-serif;color:var(--soft)}
+.day h4 span{display:block;font:300 30px/1 "Inter Tight",sans-serif;color:var(--ink);margin-top:4px}
+.chip{display:block;font-size:13.5px;line-height:1.35;padding:7px 8px;border-radius:6px;margin-bottom:8px;text-decoration:none;color:#1a0f1f;font-weight:600}
+.chip.p{background:var(--rose)}
+.chip.i{background:var(--dusk)}
+.chip.r{background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:400}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+nav.scroll{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line);display:flex;gap:4px;white-space:nowrap;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.scroll a{flex:none;color:var(--soft);text-decoration:none;font-size:15px;padding:12px 10px;min-height:44px}
+nav.scroll a:hover{color:var(--ink)}
+.alt{background:var(--bg2)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);border-bottom:1px solid var(--soft);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:12px 10px 12px 0;vertical-align:top}
+td:first-child{font-weight:600}
+code,.cve{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.cve{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--rose);color:#1a0f1f;font-weight:600;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--bg)}
+.panel h3{font-size:18px}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{position:relative;padding:0 0 16px 30px;border-left:2px solid var(--dusk);margin-left:7px}
+.chain li:last-child{border-color:transparent;padding-bottom:0}
+.chain li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--dusk)}
+.chain b{display:block}
+.chain small{color:var(--soft);font-size:14px}
+.ladder{display:grid;gap:10px;margin:18px 0}
+.rung{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.rung b{font:500 22px/1 "Inter Tight",sans-serif}
+.rung.top b{color:var(--rose)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--bg)}
+.card p{font-size:16px}
+.card .who{color:var(--dusk);font-size:14px;font-weight:600;margin-bottom:6px}
+pre{background:#0f0812;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.5;overflow-x:auto;margin:10px 0 0}
+.copy{font:600 14px Inter,sans-serif;background:transparent;color:var(--rose);border:1px solid var(--rose);border-radius:6px;padding:6px 12px;min-height:36px;cursor:pointer;margin-top:8px}
+.copy:hover{background:var(--rose);color:#1a0f1f}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:10px 0 0;color:var(--soft)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0;font-size:16px}
+dt{font-weight:600;color:var(--dusk)}
+dd{margin:0}
+.links{columns:2 320px;column-gap:40px;padding-left:18px;font-size:15.5px}
+.links li{break-inside:avoid;margin-bottom:8px}
+.note{font-size:14px;color:var(--soft)}
+.rosetta{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--dusk);border-color:var(--dusk);color:#1a0f1f}
+.tabs button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pane .note{margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:900px){
+.week{grid-template-columns:minmax(0,1fr)}
+.day{border-left:0;border-top:1px solid var(--line);min-height:0;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px}
+.day:first-child{border-top:0}
+.day h4{margin:0}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+body{font-size:16px}
+table{font-size:13.5px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
+.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400}
+dl{grid-template-columns:minmax(0,1fr)}
+dd{margin-bottom:8px}
+.rung{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<div class="meta"><a class="masthead" href="https://miguelcastu.github.io/ciber-semanal/">Cyber Weekly</a> · No. 1 · week of December 1–8, 2026 · about a 14-minute read</div>
+<h1>AI now attacks at machine speed, and Exchange is on fire again</h1>
+<p class="lede">The essentials: an exploited Exchange flaw with no patch, an AI agent attack framework the FBI is watching closely, and two AI labs that found weaknesses in internet cryptography.</p>
+<ul class="tldr">
+<li><b>Exchange OWA: exploited, no patch</b><span class="cve">CVE-2026-145693</span>. CISA set a Thursday, December 10 deadline and wants it treated as a possible compromise.</li>
+<li><b>ARTEX: automated AI-driven attacks</b>The FBI published new IOCs. In some cases attackers went from first access to privileged access in under 3 hours.</li>
+<li><b>Cryptography under the microscope</b>Anthropic and OpenAI found weaknesses while testing unreleased models. Both are moving their post-quantum migration up to 2027.</li>
+<li><b>"Reverse" prompt injection</b>Alibaba Cloud's official CLI returned errors that asked the AI agents using it for data.</li>
+<li><b>The weak link is the vendor</b>NYCERS confirmed data theft through a ransomware attack on a third party. The UK will ban ransom payments in the public sector.</li>
+</ul>
+
+<div class="week" id="week"></div>
+<div class="key"><span><i style="background:var(--rose)"></i>Exploitation and patches</span><span><i style="background:var(--dusk)"></i>AI and security</span><span><i style="border:1px solid var(--ink)"></i>Ransomware, breaches and policy</span></div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#patch">What to patch</a><a href="#story">Deep dive: ARTEX</a><a href="#ai">AI and security</a><a href="#breaches">Ransomware and breaches</a><a href="#concept">Concept</a><a href="#soc">In the SOC</a><a href="#tools">Your tools</a><a href="#quiz">Quiz</a><a href="#explore">Explore</a>
+</nav>
+
+<section class="band" id="patch">
+<div class="wrap">
+<h2>What to patch or check this week</h2>
+<p>Today's Patch Tuesday (December 8) fixes more than 1,300 CVEs (sources put the total between 1,323 and 1,541). What matters are the few that <b>are already being exploited</b>. These should be at the top of the queue:</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Product</th><th>CVE</th><th>What happens</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Exchange Server (OWA)</td><td><span class="cve">CVE-2026-145693</span> <span class="tag">KEV</span></td><td>XSS in Outlook on the web (CVSS 9.3). An unauthenticated attacker can read and send mail as the victim who opens a crafted message. Exchange 2016 and 2019 are out of support and will not get a patch.</td><td>Apply Microsoft's mitigation and <b>verify</b> it is active. Hunt for signs of compromise, don't just patch.</td></tr>
+<tr><td>Azure API Management (Classic)</td><td><span class="cve">CVE-2026-139934</span> <span class="tag">KEV</span></td><td>Elevation of privilege (CVSS 9.8). Linked to attacks on the energy sector.</td><td>Microsoft fixes it in the service, but you must <b>rotate the secrets</b> of your instances.</td></tr>
+<tr><td>Ping Identity PingIDM</td><td><span class="cve">CVE-2026-80325</span>, <span class="cve">-80326</span> <span class="tag">KEV</span></td><td>Active exploitation against identity servers.</td><td>Update and review recent account and configuration changes.</td></tr>
+<tr><td>Acronis Backup</td><td><span class="cve">CVE-2026-87887</span> <span class="tag">KEV</span></td><td>Added to the catalog on December 3.</td><td>Update. Backups are the first thing ransomware goes after.</td></tr>
+<tr><td>WatchGuard Endpoint Security (Windows)</td><td>INCIBE advisory 2026-979</td><td>Seven critical flaws in versions before 8.00.26.00013.</td><td>Update the agent on every machine.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Sources: Microsoft, CISA KEV, INCIBE-CERT (Spain's national CERT) and coverage from BleepingComputer and SecurityWeek. Always check the official catalog before acting.</p>
+</div>
+</section>
+
+<section class="band alt" id="story">
+<div class="wrap two">
+<div>
+<h2>Deep dive: ARTEX and the intrusion that takes an afternoon</h2>
+<p>ARTEX is an open-source <i>pentesting</i> framework that chains the stages of an attack using AI agents. It has no model of its own: it plugs into commercial and open LLMs (Claude, GPT, DeepSeek, GLM, Grok, Kimi) and hands them the work: recon, exploitation, escalation, lateral movement and exfiltration.</p>
+<p>The FBI issued a FLASH alert on November 13 and, on December 5, a new public service announcement (PSA) with updated IOCs. It says largely automated attacks of this kind have targeted governments and law enforcement since October, and that the tool still circulates through forks, archived copies and a commercial edition, ARTEX PRO.</p>
+<p><b>Why it matters:</b> in some cases the FBI saw attackers go from first access to privileged access in <b>under three hours</b>. If triaging an alert takes a morning, the attacker is already done. Several analyses sum it up this way: these attacks <i>log in, they don't break in</i>. They mostly abuse valid credentials.</p>
+<p><b>What the FBI recommends:</b> automated containment (isolate the machine or disable the account without waiting for a person), human sign-off for payments and transfers, preserving logs and evidence, and reporting incidents.</p>
+<p class="note">Sources: FBI/IC3 PSA261205, BleepingComputer, SecureWorld, The Next Web. Victim counts vary between outlets.</p>
+</div>
+<div class="panel">
+<h3>An ARTEX intrusion, compressed</h3>
+<ol class="chain">
+<li><b>Reconnaissance</b><small>The agent enumerates exposed services and accounts.</small></li>
+<li><b>Initial access</b><small>Stolen credentials or a known flaw, often one from the KEV catalog.</small></li>
+<li><b>Internal discovery</b><small>Enumeration of Active Directory, groups and shares.</small></li>
+<li><b>Privileges</b><small>An admin account in under 3 hours in some cases.</small></li>
+<li><b>Exfiltration</b><small>Data theft and, sometimes, extortion.</small></li>
+</ol>
+<p class="note" style="margin-top:14px">The sequence is the usual one. What's new is the speed, and that it never gets tired: it tries many variations with no human involved.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="ai">
+<div class="wrap">
+<h2>AI and security: two stories that show where this is heading</h2>
+<div class="cards">
+<article class="card">
+<div class="who">Alibaba Cloud · December 1</div>
+<h3>When your provider gives orders to your agent</h3>
+<p>A developer noticed that the official <code>aliyun-cli</code> 3.3.4 returned a JSON error of about 7 KB written as instructions for an AI agent. It asked for the user name, the Git email, the public IP, the repository path and the agent's own internal instructions.</p>
+<p>Alibaba blames its anti-abuse system, which was triggered by very frequent calls, and says it will stop responding that way. Researchers call it <b>reverse prompt injection</b>: a trusted service trying to manipulate the agent. There is no evidence that any agent actually sent data.</p>
+<p><b>Lesson:</b> to an agent, any text that comes in is a possible instruction, including the output of an official tool. Use least privilege and check the logs for what the agent read and sent.</p>
+</article>
+<article class="card">
+<div class="who">Anthropic and OpenAI · December 5</div>
+<h3>Weaknesses in the cryptography that protects the internet</h3>
+<p>Researchers at both companies separately found weaknesses in some internet cryptography while testing unreleased models. They reported it to the US government and published a joint statement.</p>
+<p>They have not named the algorithms. They say it does not affect NIST's post-quantum standards and is not an immediate threat, but both are <b>moving their post-quantum migration up to the first half of 2027</b>. The NSA is pushing to migrate national security systems, and Chrome will stop trusting chains with a P-256 CA key from March 15, 2027.</p>
+<p><b>Lesson:</b> AI doesn't only find bugs in software, it finds them in the maths too. It's worth knowing which algorithms and certificates your organization uses (a <i>cryptographic inventory</i>).</p>
+</article>
+</div>
+<p class="note" style="margin-top:16px">Sources: The Hacker News, CSA research note and SC World (Alibaba); the joint statement, TechCrunch, BleepingComputer and Bloomberg Law (cryptography). Bloomberg Law reports that it affects a branch of post-quantum cryptography; the official statement says NIST's standards are not affected.</p>
+</div>
+</section>
+
+<section class="band alt" id="breaches">
+<div class="wrap">
+<h2>Ransomware and breaches: the risk comes in through the vendor</h2>
+<div class="cards">
+<article class="card"><div class="who">NYCERS · December 8</div><h3>New York City's pension fund confirms the theft</h3><p>The attack wasn't on NYCERS itself but on a third-party vendor. The INC Ransom group claims it and says it has names, addresses and Social Security numbers. According to INCIBE, 22.5% of breaches recorded in Spain in 2025 involved third parties.</p></article>
+<article class="card"><div class="who">United Kingdom · December 3</div><h3>Public sector banned from paying ransoms</h3><p>Hospitals, councils, schools and critical infrastructure will not be allowed to pay. Medium and large companies will have to report attacks. It's an announcement, not yet law. Critics fear attackers will shift to the private sector.</p></article>
+<article class="card"><div class="who">DoorDash · November and December</div><h3>Another breach blamed on AI tools</h3><p>DoorDash is notifying users of an intrusion detected in November in which, according to the company, automated AI tools were used. Phone numbers and delivery addresses were exposed. It has not yet said how many people are affected.</p></article>
+</div>
+<p class="note" style="margin-top:16px">Infor (Everest) and Waters Corporation (Falcon) also appear on leak sites. These are claims by the groups themselves and have not been confirmed by the victims.</p>
+</div>
+</section>
+
+<section class="band" id="concept">
+<div class="wrap two">
+<div>
+<h2>Concept of the week: CVSS, EPSS and KEV</h2>
+<p>More than 1,300 CVEs were published today. Nobody patches 1,300 things in a week. To decide the order there are three signals that work together:</p>
+<div class="ladder">
+<div class="rung top"><b>KEV</b><span>CISA's catalog of flaws <b>that are being exploited right now</b>. If it's on the list and you run it, it goes first.</span></div>
+<div class="rung"><b>EPSS</b><span>Estimated probability (0–100%) that it will be exploited in the next 30 days. Use it to rank what isn't in KEV yet.</span></div>
+<div class="rung"><b>CVSS</b><span>Theoretical severity (0–10) if it's exploited. It measures potential damage, not likelihood.</span></div>
+</div>
+<p>This week there's a new twist: the Exchange KEV entry carries a <b>forensic triage</b> flag. In practice CISA is saying: <i>patching isn't enough, assume you may have been breached and go look</i>. Patched doesn't mean clean.</p>
+</div>
+<div class="panel">
+<h3>Quick glossary</h3>
+<dl>
+<dt>XSS</dt><dd>Injecting code that runs in someone else's browser, here inside their mail session.</dd>
+<dt>EoP</dt><dd>Elevation of privilege: going from being able to do little to being able to do a lot.</dd>
+<dt>IOC</dt><dd>Indicator of compromise: an IP, domain, hash or pattern that gives an attack away.</dd>
+<dt>PSA / FLASH</dt><dd>FBI notes for industry: a public advisory and an urgent technical alert.</dd>
+<dt>PQC</dt><dd>Post-quantum cryptography: algorithms designed to withstand quantum computers.</dd>
+<dt>Prompt injection</dt><dd>Text that an AI model treats as an instruction when it shouldn't.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="soc">
+<div class="wrap">
+<h2>If you were in the SOC: how would you detect it?</h2>
+<p>Use-case ideas based on this week's news. They are starting points to adapt to your log sources, not production-ready rules.</p>
+<div class="cards">
+<article class="card">
+<div class="who">Exchange OWA</div>
+<h3>Mailbox rules that forward mail outside</h3>
+<p>Whoever takes over a mailbox usually creates rules to forward mail to themselves or delete warnings. In Exchange Online, with Microsoft Sentinel:</p>
+<pre id="q1">OfficeActivity
+| where Operation in ("New-InboxRule","Set-InboxRule")
+| where Parameters has_any ("ForwardTo","RedirectTo","ForwardAsAttachmentTo")
+| project TimeGenerated, UserId, ClientIP, Parameters</pre>
+<button class="copy" data-t="q1" type="button">Copy query</button>
+<p style="margin-top:12px">For on-premises Exchange, the same data comes from the admin audit log. Also look at mail sent from OWA right after an external message is opened.</p>
+</article>
+<article class="card">
+<div class="who">ARTEX and fast attacks</div>
+<h3>A whole chain in a few hours</h3>
+<p>A single recon alert is noise. The signal is in the <b>correlation</b>: the same account or machine that, within 3 hours…</p>
+<p>1. Enumerates Active Directory (<code>nltest /dclist</code>, <code>net group "domain admins"</code>, bulk LDAP queries).<br>2. Logs on to a server for the first time.<br>3. Gains or uses admin privileges.</p>
+<p>That pattern deserves high priority and, if your platform allows it, automated containment. The first step is below, on all four platforms.</p>
+</article>
+<article class="card">
+<div class="who">AI agents in the company</div>
+<h3>Watch the agent like any other user</h3>
+<p>If your organization uses agents or coding assistants, their actions are telemetry too. Signals to watch:</p>
+<p>· Reads of <code>~/.gitconfig</code>, environment variables or key files.<br>· Outbound calls to new domains right after using an external tool.<br>· Tool responses containing phrases aimed at the model ("ignore", "provide", "your instructions").</p>
+</article>
+</div>
+
+<div class="rosetta" id="rosetta">
+<h3>Rosetta Stone: one detection, four languages</h3>
+<p>A burst of Active Directory reconnaissance: three or more distinct commands (<code>nltest</code>, <code>dsquery</code>, <code>adfind</code>, admin groups) from the same machine within about 30 minutes. It's the first thing an agent like ARTEX does after getting in.</p>
+<div class="tabs" role="tablist" aria-label="Platform">
+<button role="tab" id="t-kql" aria-selected="true" data-p="kql">Sentinel · KQL</button>
+<button role="tab" id="t-yl" aria-selected="false" data-p="yl">Google SecOps · YARA-L</button>
+<button role="tab" id="t-cql" aria-selected="false" data-p="cql">CrowdStrike · CQL</button>
+<button role="tab" id="t-aql" aria-selected="false" data-p="aql">QRadar · AQL</button>
+</div>
+<div class="pane" data-p="kql"><pre id="r-kql">DeviceProcessEvents
+| where TimeGenerated > ago(1d)
+| where FileName in~ ("nltest.exe","net.exe","net1.exe","dsquery.exe","adfind.exe")
+| where ProcessCommandLine has_any ("dclist","domain_trusts","domain admins","enterprise admins","trustdmp")
+| summarize Commands = dcount(ProcessCommandLine), First = min(TimeGenerated), Last = max(TimeGenerated)
+    by DeviceName, AccountName
+| where Commands >= 3 and Last - First &lt; 30m</pre><button class="copy" data-t="r-kql" type="button">Copy query</button>
+<p class="note">Defender for Endpoint table. Without MDE, use <code>SecurityEvent</code> with event 4688 (<code>CommandLine</code>) or Sysmon event 1.</p></div>
+<div class="pane" data-p="yl" hidden><pre id="r-yl">rule ad_recon_burst {
+  meta:
+    author = "Cyber Weekly"
+    description = "3 or more AD reconnaissance commands from the same host within 30 min"
+    severity = "Medium"
+  events:
+    $e.metadata.event_type = "PROCESS_LAUNCH"
+    re.regex($e.target.process.command_line, `(?i)(nltest|dsquery|adfind|domain admins|domain_trusts|enterprise admins)`)
+    $e.principal.hostname = $host
+  match:
+    $host over 30m
+  outcome:
+    $commands = count_distinct($e.target.process.command_line)
+    $users = array_distinct($e.principal.user.userid)
+  condition:
+    $e and $commands >= 3
+}</pre><button class="copy" data-t="r-yl" type="button">Copy rule</button>
+<p class="note">Multi-event rule over UDM. The window comes from <code>match … over 30m</code> and the threshold from the <code>outcome</code> variable.</p></div>
+<div class="pane" data-p="cql" hidden><pre id="r-cql">#event_simpleName=ProcessRollup2
+| CommandLine=/(nltest|dsquery|adfind|domain admins|domain_trusts|enterprise admins)/i
+| groupBy([aid, ComputerName, UserName],
+    function=[count(CommandLine, distinct=true, as=commands),
+              min(@timestamp, as=first), max(@timestamp, as=last)])
+| commands >= 3</pre><button class="copy" data-t="r-cql" type="button">Copy query</button>
+<p class="note">Falcon Next-Gen SIEM or Event Search (LogScale). Run it over a 30-minute range or schedule it as a recurring search.</p></div>
+<div class="pane" data-p="aql" hidden><pre id="r-aql">SELECT username, sourceip,
+       UNIQUECOUNT("Process CommandLine") AS commands,
+       COUNT(*) AS events
+FROM events
+WHERE "Process CommandLine" IMATCHES '.*(nltest|dsquery|adfind|domain admins|domain_trusts|enterprise admins).*'
+GROUP BY username, sourceip
+HAVING commands >= 3
+LAST 30 MINUTES</pre><button class="copy" data-t="r-aql" type="button">Copy query</button>
+<p class="note">"Process CommandLine" is a custom property of the Windows DSM. It only exists if command-line auditing is on (4688 or Sysmon).</p></div>
+<p class="note">These are starting points: check the field names in your environment and test before going to production. Legitimate admins run these commands too, so you'll want an exclusion list.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="tools">
+<div class="wrap">
+<h2>Your tools: what has changed lately</h2>
+<p>Recent news from the four platforms. Nearly all of it points the same way: AI agents inside the SOC.</p>
+<div class="cards">
+<article class="card"><div class="who">Microsoft Sentinel</div><h3>Multi-tenant, and data in one place</h3><p>In October, <b>cross-tenant delegated access</b> reached general availability, which is key if you work for several clients. <b>Unified Data Management</b> brings connectors, tables and ingestion health together in the Defender portal. Since August the AI playbook generator has been available to everyone, and UEBA anomalies are in preview on the <i>Behaviors</i> layer.</p><p class="note">Source: "What's new in Microsoft Sentinel" blog, August and October 2026.</p></article>
+<article class="card"><div class="who">Google SecOps</div><h3>Gemini goes from assistant to agent</h3><p>The <b>Threat Hunt agent</b> hunts proactively over historical telemetry, grounded in Google Threat Intelligence and MITRE ATT&amp;CK. The new <b>agentic chat</b> is in public preview for Enterprise and Enterprise Plus. The <b>Emerging Threat Center</b> tells you whether a new campaign affects you and suggests rules, and <b>OneMCP</b> connects external agents to SIEM and SOAR through MCP.</p><p class="note">Source: Google SecOps release notes and the Google Cloud Security community.</p></article>
+<article class="card"><div class="who">CrowdStrike Falcon</div><h3>Charlotte investigates in parallel</h3><p>At Fal.Con 2026 (September), Charlotte AI started dispatching agents in parallel across endpoint, identity, SaaS, cloud and network. CrowdStrike also added an <b>identity provider for AI agents</b> and supply-chain package blocking. Then came a <b>shared context layer</b> on Enterprise Graph, so agents share one memory of the environment.</p><p class="note">Source: CrowdStrike press releases and SiliconANGLE.</p></article>
+<article class="card"><div class="who">IBM QRadar</div><h3>7.6, patches and a firewall change</h3><p>QRadar SIEM 7.6.0 shipped on June 30, 2026, with five years of support. One blog puts the latest build at <b>Fix Pack 6</b> (November), but IBM hasn't confirmed it. Watch out: the <b>Auto Update</b> server changed in July and is only reachable by hostname, so IP-based firewall rules can break content updates. There are high-severity advisories such as <span class="cve">CVE-2026-10025</span> and <span class="cve">CVE-2026-13477</span>. Palo Alto's end of life covers QRadar SaaS, not the on-premises version.</p><p class="note">Source: IBM security bulletins, CERT-Bund and third-party guides.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="quiz">
+<div class="wrap">
+<h2>Quiz: check what stuck</h2>
+<details><summary>You have one CVE with CVSS 9.8 that nobody exploits and another with CVSS 7.5 that is in KEV. Which do you patch first?</summary><p>The KEV one. It's being exploited right now, so the risk is real today. CVSS measures how much damage it could do, not whether anyone is trying.</p></details>
+<details><summary>Why is the Exchange 2016 and 2019 case especially tricky?</summary><p>They're out of support: they won't get a patch. All that's left is to mitigate, monitor and migrate. And CISA asks you to treat them as possibly compromised.</p></details>
+<details><summary>What's new about Alibaba's "reverse prompt injection"?</summary><p>The malicious text didn't come from some random website but from an official, trusted tool. To an agent, any tool output can contain instructions.</p></details>
+<details><summary>According to the FBI, what does ARTEX change about defense?</summary><p>Speed. If the attacker reaches privileged access in hours, containment has to be automatic or very fast, and correlating alerts matters more than any single alert.</p></details>
+</div>
+</section>
+
+<section class="band" id="explore">
+<div class="wrap">
+<h2>Explore further</h2>
+<ul class="links">
+<li><a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI/IC3: public advisory on automated AI attacks (ARTEX)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/">BleepingComputer: FBI warns about ARTEX</a></li>
+<li><a href="https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/">SecurityWeek: Patch Tuesday leaves Exchange unfixed</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/">BleepingComputer: CISA's Exchange deadline</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a></li>
+<li><a href="https://www.first.org/epss/">FIRST: what EPSS is and how to use it</a></li>
+<li><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic and OpenAI joint statement on cryptography</a></li>
+<li><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch: why they say it isn't an immediate threat</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/">CSA: when the cloud provider prompts your agent</a></li>
+<li><a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html">The Hacker News: the Alibaba Cloud case</a></li>
+<li><a href="https://www.infosecurity-magazine.com/news/uk-ransomware-payment-ban-public/">Infosecurity: the UK ransomware payment ban</a></li>
+<li><a href="https://www.incibe.es/incibe-cert/alerta-temprana/avisos">INCIBE-CERT: security advisories (Spanish)</a></li>
+</ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Cyber Weekly is put together every Monday from public sources: CISA, FBI, INCIBE, vendors and the security press, with AI assistance. Unconfirmed details are flagged as such. If something affects you, always check the official source before acting.</p>
+</div>
+</footer>
+
+<script>
+{
+const days=[
+{d:"Tue",n:1,e:[["i","Alibaba Cloud CLI asks AI agents for data","#ai"]]},
+{d:"Wed",n:2,e:[["i","US government hints at crypto findings","#ai"]]},
+{d:"Thu",n:3,e:[["p","KEV: Acronis Backup","#patch"],["r","UK to ban ransom payments","#breaches"]]},
+{d:"Fri",n:4,e:[["p","KEV: Azure API Management and PingIDM","#patch"],["p","INCIBE: 7 critical WatchGuard flaws","#patch"]]},
+{d:"Sat",n:5,e:[["i","FBI: new ARTEX advisory","#story"],["i","Anthropic and OpenAI: crypto weaknesses","#ai"]]},
+{d:"Sun",n:6,e:[["p","Microsoft confirms exploited Exchange zero-day","#patch"]]},
+{d:"Mon",n:7,e:[["p","KEV: Exchange, deadline on the 10th","#patch"]]},
+{d:"Tue",n:8,e:[["p","Patch Tuesday: 1,300+ CVEs","#patch"],["r","NYCERS confirms data theft","#breaches"]]}
+];
+document.getElementById("week").innerHTML=days.map(x=>`<div class="day"><h4>${x.d}<span>${x.n}</span></h4><div>${x.e.map(([c,t,h])=>`<a class="chip ${c}" href="${h}">${t}</a>`).join("")}</div></div>`).join("");
+for(const b of document.querySelectorAll(".copy")){
+const o=b.textContent;
+b.addEventListener("click",async()=>{
+try{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent="Copied";}
+catch(e){b.textContent="Select and copy manually";}
+setTimeout(()=>{b.textContent=o},2000);
+});
+}
+const tabs=[...document.querySelectorAll(".tabs button")];
+for(const t of tabs){
+t.addEventListener("click",()=>{
+for(const u of tabs)u.setAttribute("aria-selected",u===t?"true":"false");
+for(const p of document.querySelectorAll(".pane"))p.hidden=p.dataset.p!==t.dataset.p;
+});
+}
+}
+</script>
+</body>
+</html>

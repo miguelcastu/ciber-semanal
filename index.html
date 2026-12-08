@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciber Semanal</title>
-<meta name="description" content="Boletín semanal de ciberseguridad e IA aplicada, en español. Cada lunes: qué parchear, la historia de la semana, un concepto para aprender, detecciones en KQL, YARA-L, CQL y AQL, y un mini test.">
-<meta property="og:title" content="Ciber Semanal">
-<meta property="og:description" content="Ciberseguridad e IA aplicada, cada lunes, para leer en 15 minutos.">
+<title>Cyber Weekly</title>
+<meta name="description" content="A weekly briefing on cybersecurity and AI applied to security. Every Monday: what to patch, the story of the week, a concept to learn, detections in KQL, YARA-L, CQL and AQL, and a short quiz.">
+<meta property="og:title" content="Cyber Weekly">
+<meta property="og:description" content="Cybersecurity and AI-security news every Monday, in a 15-minute read.">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE a calm, confident archive for a weekly threat briefing
@@ -54,42 +54,42 @@ footer p{max-width:70ch;margin:0 0 8px}
 <main class="band">
 <div class="wrap">
 <header class="top">
-<h1>Ciber Semanal</h1>
-<p>Ciberseguridad e IA aplicada, cada lunes, para leer en 15 minutos y aprender algo nuevo.</p>
+<h1>Cyber Weekly</h1>
+<p>Cybersecurity and AI-security news every Monday, in a 15-minute read that teaches you something new.</p>
 </header>
-<div id="latest"><p class="empty">Cargando la última edición…</p></div>
+<div id="latest"><p class="empty">Loading the latest edition…</p></div>
 <ul class="inside">
-<li><b>La semana en 1 minuto</b>Cinco titulares y una línea de tiempo.</li>
-<li><b>Qué parchear</b>Lo que ya se está explotando, primero.</li>
-<li><b>A fondo</b>La historia de la semana, explicada.</li>
-<li><b>Concepto</b>Una idea nueva cada semana, con glosario.</li>
-<li><b>Piedra Rosetta</b>Una detección en KQL, YARA-L, CQL y AQL.</li>
-<li><b>Tus herramientas</b>Sentinel, Google SecOps, CrowdStrike y QRadar.</li>
+<li><b>The week in 1 minute</b>Five headlines and a timeline.</li>
+<li><b>What to patch</b>What is already being exploited, first.</li>
+<li><b>Deep dive</b>The story of the week, explained.</li>
+<li><b>Concept</b>A new idea every week, with a glossary.</li>
+<li><b>Rosetta Stone</b>One detection in KQL, YARA-L, CQL and AQL.</li>
+<li><b>Your tools</b>Sentinel, Google SecOps, CrowdStrike and QRadar.</li>
 </ul>
 </div>
 </main>
 <section class="band" style="padding-top:0">
 <div class="wrap">
-<h3 class="sec">Todas las ediciones</h3>
+<h3 class="sec">All editions</h3>
 <div class="grid" id="all"></div>
 </div>
 </section>
 <footer class="band">
 <div class="wrap">
-<p>Se prepara con fuentes públicas (CISA, FBI, INCIBE, CCN-CERT, fabricantes y prensa especializada). Los datos sin confirmar se señalan como tales. Las consultas de detección son puntos de partida: pruébalas en tu entorno antes de usarlas.</p>
-<p>Contenido elaborado con ayuda de IA y revisado contra varias fuentes.</p>
+<p>Put together from public sources (CISA, FBI, INCIBE, CCN-CERT, vendors and the security press). Unconfirmed details are flagged as such. Detection queries are starting points: test them in your environment before using them.</p>
+<p>Written with AI assistance and checked against several sources.</p>
 </div>
 </footer>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=f=>{const [y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})};
-fetch("ediciones.json").then(r=>r.json()).then(list=>{
+const fmt=f=>{const [y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric"})};
+fetch("editions.json").then(r=>r.json()).then(list=>{
 list.sort((a,b)=>b.n-a.n);
 const l=list[0];
-document.getElementById("latest").innerHTML=`<a class="latest" href="${esc(l.archivo)}"><div><div class="k">Última edición · ${esc(fmt(l.fecha))}</div><h2>${esc(l.titulo)}</h2><p>${esc(l.resumen)}</p><span class="go">Leer la edición</span></div><div class="num">${esc(l.n)}</div></a>`;
-document.getElementById("all").innerHTML=list.map(e=>`<a class="issue" href="${esc(e.archivo)}"><div class="k">nº ${esc(e.n)} · semana del ${esc(e.semana)}</div><h4>${esc(e.titulo)}</h4><p>Concepto: ${esc(e.concepto)}</p></a>`).join("");
-}).catch(()=>{document.getElementById("latest").innerHTML='<p class="empty">No se ha podido cargar la lista. Abre la carpeta <a href="ediciones/">ediciones</a>.</p>'});
+document.getElementById("latest").innerHTML=`<a class="latest" href="${esc(l.file)}"><div><div class="k">Latest edition · ${esc(fmt(l.date))}</div><h2>${esc(l.title)}</h2><p>${esc(l.summary)}</p><span class="go">Read the edition</span></div><div class="num">${esc(l.n)}</div></a>`;
+document.getElementById("all").innerHTML=list.map(e=>`<a class="issue" href="${esc(e.file)}"><div class="k">No. ${esc(e.n)} · week of ${esc(e.week)}</div><h4>${esc(e.title)}</h4><p>Concept: ${esc(e.concept)}</p></a>`).join("");
+}).catch(()=>{document.getElementById("latest").innerHTML='<p class="empty">Could not load the list. Open the <a href="editions/">editions</a> folder.</p>'});
 }
 </script>
 </body>

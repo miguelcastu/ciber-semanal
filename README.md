@@ -1,26 +1,26 @@
-# Ciber Semanal
+# Cyber Weekly
 
-Boletín semanal de **ciberseguridad e IA aplicada**, en español. Sale cada lunes y se lee en unos 15 minutos.
+A weekly briefing on **cybersecurity and AI applied to security**. A new edition every Monday, readable in about 15 minutes.
 
-**Léelo aquí: https://miguelcastu.github.io/ciber-semanal/**
+**Read it here: https://miguelcastu.github.io/ciber-semanal/**
 
-## Qué trae cada edición
+## What each edition covers
 
-- **La semana en 1 minuto:** cinco titulares y una línea de tiempo de la semana.
-- **Qué parchear:** vulnerabilidades que ya se están explotando (CISA KEV, INCIBE-CERT, CCN-CERT).
-- **A fondo:** la historia más importante, explicada.
-- **IA y seguridad, ransomware y brechas.**
-- **Concepto de la semana:** una idea nueva para aprender, con glosario.
-- **Si estuvieras en el SOC:** ideas de detección y una **piedra Rosetta**, que es la misma detección en KQL (Microsoft Sentinel), YARA-L (Google SecOps), CQL (CrowdStrike Falcon) y AQL (IBM QRadar).
-- **Tus herramientas:** novedades de Sentinel, Google SecOps, CrowdStrike y QRadar.
-- **Mini test y enlaces para curiosear.**
+- **The week in 1 minute:** five headlines and a timeline of the week.
+- **What to patch:** vulnerabilities that are already being exploited (CISA KEV, INCIBE-CERT, CCN-CERT).
+- **Deep dive:** the most important story, explained.
+- **AI and security, ransomware and breaches.**
+- **Concept of the week:** a new idea to learn, with a glossary.
+- **If you were in the SOC:** detection ideas and a **Rosetta Stone**, the same detection written in KQL (Microsoft Sentinel), YARA-L (Google SecOps), CQL (CrowdStrike Falcon) and AQL (IBM QRadar).
+- **Your tools:** news on Sentinel, Google SecOps, CrowdStrike and QRadar.
+- **A short quiz and links to explore further.**
 
-## Ediciones
+## Editions
 
-| nº | Semana | Titular |
+| No. | Week | Headline |
 |---|---|---|
-| 1 | 1 al 8 de diciembre de 2026 | [La IA ya ataca a velocidad de máquina, y Exchange vuelve a estar en llamas](https://miguelcastu.github.io/ciber-semanal/ediciones/2026-12-08.html) |
+| 1 | December 1–8, 2026 | [AI now attacks at machine speed, and Exchange is on fire again](https://miguelcastu.github.io/ciber-semanal/editions/2026-12-08.html) |
 
-## Aviso
+## Disclaimer
 
-El contenido se elabora con ayuda de IA a partir de fuentes públicas y se contrasta con varias de ellas. Los datos sin confirmar se señalan como tales. Las consultas de detección son puntos de partida: pruébalas en tu entorno antes de llevarlas a producción.
+Editions are written with AI assistance from public sources and checked against several of them. Unconfirmed details are flagged as such. Detection queries are starting points: test them in your environment before using them in production.
