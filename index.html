@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciber Semanal</title>
+<meta name="description" content="Boletín semanal de ciberseguridad e IA aplicada, en español. Cada lunes: qué parchear, la historia de la semana, un concepto para aprender, detecciones en KQL, YARA-L, CQL y AQL, y un mini test.">
+<meta property="og:title" content="Ciber Semanal">
+<meta property="og:description" content="Ciberseguridad e IA aplicada, cada lunes, para leer en 15 minutos.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm, confident archive for a weekly threat briefing
+   IDEA the cover of a bound volume of shift handover sheets: masthead, latest issue large, back issues below
+   PICTURE the latest issue's headline set huge on a rose block, with its number as a big figure
+   COLOUR plum-black ground, white ink, rose for the latest issue, dusk lilac for detail
+   TYPE Inter Tight 300 very large + Inter
+   LAYOUT masthead line, then the latest issue as a full-width block, then a grid of back issues; one column on a phone */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24162b;--line:#3d2a45;--ink:#f6eff7;--soft:#c9b9cf;--rose:#ff8fa3;--dusk:#b39ddb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.top h1{font-weight:700;font-size:clamp(30px,4vw,44px)}
+.top p{margin:0;color:var(--soft);max-width:52ch}
+.latest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,60px);align-items:end;background:var(--rose);color:#1a0f1f;border-radius:14px;padding:clamp(24px,4vw,52px);margin-top:34px;text-decoration:none;transition:transform .2s}
+.latest:hover{transform:translateY(-3px)}
+.latest:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.latest .k{font-weight:600;font-size:15px;margin-bottom:14px}
+.latest h2{font-weight:300;font-size:clamp(32px,5vw,60px);max-width:18ch}
+.latest p{margin:18px 0 0;max-width:62ch;font-size:17px}
+.latest .go{display:inline-block;margin-top:20px;font-weight:600;border-bottom:2px solid #1a0f1f}
+.num{font:300 clamp(90px,14vw,200px)/.8 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 28px;margin:34px 0 0;padding:0;list-style:none}
+.inside li{border-top:1px solid var(--line);padding-top:10px;font-size:15px;color:var(--soft)}
+.inside b{display:block;color:var(--ink);font-weight:600}
+h3.sec{font-weight:300;font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.issue{display:block;border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:var(--bg2);text-decoration:none;transition:border-color .2s}
+.issue:hover,.issue:focus-visible{border-color:var(--dusk);outline:none}
+.issue .k{color:var(--dusk);font-size:14px;font-weight:600}
+.issue h4{font:500 20px/1.2 "Inter Tight",sans-serif;margin:6px 0 8px;letter-spacing:-.01em}
+.issue p{margin:0;color:var(--soft);font-size:15px}
+.empty{color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer p{max-width:70ch;margin:0 0 8px}
+@media(max-width:700px){.latest{grid-template-columns:minmax(0,1fr)}.num{order:-1}}
+@media(prefers-reduced-motion:reduce){.latest,.issue{transition:none}.latest:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+<header class="top">
+<h1>Ciber Semanal</h1>
+<p>Ciberseguridad e IA aplicada, cada lunes, para leer en 15 minutos y aprender algo nuevo.</p>
+</header>
+<div id="latest"><p class="empty">Cargando la última edición…</p></div>
+<ul class="inside">
+<li><b>La semana en 1 minuto</b>Cinco titulares y una línea de tiempo.</li>
+<li><b>Qué parchear</b>Lo que ya se está explotando, primero.</li>
+<li><b>A fondo</b>La historia de la semana, explicada.</li>
+<li><b>Concepto</b>Una idea nueva cada semana, con glosario.</li>
+<li><b>Piedra Rosetta</b>Una detección en KQL, YARA-L, CQL y AQL.</li>
+<li><b>Tus herramientas</b>Sentinel, Google SecOps, CrowdStrike y QRadar.</li>
+</ul>
+</div>
+</main>
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h3 class="sec">Todas las ediciones</h3>
+<div class="grid" id="all"></div>
+</div>
+</section>
+<footer class="band">
+<div class="wrap">
+<p>Se prepara con fuentes públicas (CISA, FBI, INCIBE, CCN-CERT, fabricantes y prensa especializada). Los datos sin confirmar se señalan como tales. Las consultas de detección son puntos de partida: pruébalas en tu entorno antes de usarlas.</p>
+<p>Contenido elaborado con ayuda de IA y revisado contra varias fuentes.</p>
+</div>
+</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=f=>{const [y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})};
+fetch("ediciones.json").then(r=>r.json()).then(list=>{
+list.sort((a,b)=>b.n-a.n);
+const l=list[0];
+document.getElementById("latest").innerHTML=`<a class="latest" href="${esc(l.archivo)}"><div><div class="k">Última edición · ${esc(fmt(l.fecha))}</div><h2>${esc(l.titulo)}</h2><p>${esc(l.resumen)}</p><span class="go">Leer la edición</span></div><div class="num">${esc(l.n)}</div></a>`;
+document.getElementById("all").innerHTML=list.map(e=>`<a class="issue" href="${esc(e.archivo)}"><div class="k">nº ${esc(e.n)} · semana del ${esc(e.semana)}</div><h4>${esc(e.titulo)}</h4><p>Concepto: ${esc(e.concepto)}</p></a>`).join("");
+}).catch(()=>{document.getElementById("latest").innerHTML='<p class="empty">No se ha podido cargar la lista. Abre la carpeta <a href="ediciones/">ediciones</a>.</p>'});
+}
+</script>
+</body>
+</html>
